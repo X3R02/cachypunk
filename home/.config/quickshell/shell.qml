@@ -13,7 +13,8 @@
 //                    PanelHeader (a panel's tab strip, Q / E)
 //   modules/         one file per bar segment, each owning its panel
 //   services/        singletons holding state and actions: Audio,
-//                    Brightness, Osd, Notifs, Wallpaper, Confirm, Themes
+//                    Brightness, Osd, Notifs, Wallpaper, Confirm, Themes,
+//                    Radio (airplane mode)
 //   osd/, notifications/, wallpaper/, polkit/, confirm/, themes/   the
 //                    windows that draw the OSD, the popups, each screen's
 //                    background, the password dialog, confirmations and the
@@ -99,6 +100,16 @@ ShellRoot {
 
 		function toggle(): void {
 			themeSwitcher.toggle();
+		}
+	}
+
+	// `qs ipc call radio airplane` (SUPER + CTRL + F, the airplane key)
+	// switches airplane mode; bluetooth can be turned back on inside it
+	IpcHandler {
+		target: "radio"
+
+		function airplane(): void {
+			Radio.toggle();
 		}
 	}
 

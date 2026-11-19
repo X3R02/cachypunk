@@ -8,6 +8,7 @@ import Quickshell
 import Quickshell.Bluetooth
 import QtQuick
 import qs
+import qs.services
 
 Module {
 	id: mod
@@ -117,8 +118,15 @@ Module {
 			icon: mod.enabled ? "󰂯" : "󰂲"
 			label: !mod.adapter ? "No controller" : mod.enabled ? "Bluetooth on" : "Bluetooth off"
 			color: mod.enabled ? Colors.accent : Colors.muted
-			enabled: mod.adapter !== null && mod.adapter.state !== BluetoothAdapterState.Blocked
-			onClicked: mod.adapter.enabled = !mod.adapter.enabled
+			// Airplane mode soft-blocks the adapter: a click lifts the block, so
+			// headphones work on a plane without leaving airplane mode
+			enabled: mod.adapter !== null
+			onClicked: {
+				if (Radio.bluetoothBlocked || mod.adapter.state === BluetoothAdapterState.Blocked)
+					Radio.unblockBluetooth();
+				else
+					mod.adapter.enabled = !mod.adapter.enabled;
+			}
 		}
 
 		PanelDivider {

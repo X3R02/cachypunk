@@ -140,6 +140,10 @@ k.ctrl("P", progs.panel("power"), "Power menu")
 -- S for sunset (hyprsunset): N went to the notifications panel
 k.ctrl("S", hl.dsp.exec_cmd("hyprsunset-toggle"), "Toggle the night light")
 
+-- F for flight: airplane mode blocks every radio (rfkill); bluetooth can be
+-- turned back on from its panel for headphones
+k.ctrl("F", hl.dsp.exec_cmd("qs ipc call radio airplane"), "Toggle airplane mode")
+
 -- Cycle the xkb layout on every keyboard at once, through the layouts set in
 -- user.lua (keyboard_layout); the script is what flips them, because hl.dsp
 -- has no dispatcher for xkb.

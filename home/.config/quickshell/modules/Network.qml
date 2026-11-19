@@ -3,11 +3,13 @@
 // the networks in range, strongest first. A click connects to a saved or open
 // network, asks for the password of a new one, or disconnects the current one;
 // a right-click (Delete on the keyboard) forgets a saved network after a
-// second one. "Advanced" opens NetworkManager's connection editor.
+// second one. "Advanced" opens NetworkManager's connection editor. The top
+// row is airplane mode (Radio, rfkill), also on SUPER + CTRL + F.
 import Quickshell
 import Quickshell.Networking
 import QtQuick
 import qs
+import qs.services
 
 Module {
 	id: mod
@@ -89,9 +91,9 @@ Module {
 		net.forget();
 	}
 
-	icon: wired ? "󰀂" : wifiNet ? wifiIcons[Math.min(4, Math.floor(signal / 20))] : "󰖪"
-	iconColor: panel.open ? Colors.accent : wired || wifiNet ? Colors.structure : Colors.alert
-	tooltip: panel.open ? "" : wired ? "Wired" : wifiNet ? wifiNet.name + "  " + signal + "%" : "Disconnected"
+	icon: Radio.airplane && !wired ? "󰀝" : wired ? "󰀂" : wifiNet ? wifiIcons[Math.min(4, Math.floor(signal / 20))] : "󰖪"
+	iconColor: panel.open ? Colors.accent : wired || wifiNet ? Colors.structure : Radio.airplane ? Colors.warn : Colors.alert
+	tooltip: panel.open ? "" : Radio.airplane && !wired ? "Airplane mode" : wired ? "Wired" : wifiNet ? wifiNet.name + "  " + signal + "%" : "Disconnected"
 	marked: panel.open
 	onClicked: Panels.toggle(key)
 
@@ -113,6 +115,14 @@ Module {
 			property: "scannerEnabled"
 			value: panel.open
 			when: mod.wifiDevice !== null
+		}
+
+		PanelButton {
+			width: Theme.panelWidth
+			icon: Radio.airplane ? "󰀝" : "󰀞"
+			label: Radio.airplane ? "Airplane mode on" : "Airplane mode off"
+			color: Radio.airplane ? Colors.warn : Colors.muted
+			onClicked: Radio.toggle()
 		}
 
 		PanelButton {

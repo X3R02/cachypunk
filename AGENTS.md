@@ -178,6 +178,15 @@ Look-and-feel rules belong in `DESIGN-SYSTEM.md`, not here.
   on there. Vaults created later are themed on the next `theme-set`
   (2026-10-21).
 - SDDM config colours are strings: dim with `opacity`, not `Qt.rgba(config.x)`.
+- Airplane mode is plain rfkill (`services/Radio.qml`, live from `rfkill
+  event`; the user writes `/dev/rfkill` via uaccess, no root). Blocking makes
+  BlueZ report the adapter `off-blocked`, so its panel's power button must
+  `rfkill unblock bluetooth` (BlueZ then powers it), not set `enabled`
+  (2026-11-19).
+- The laptop's Fn + F8 airplane key sends no event at all (nothing from
+  `wev`, nothing from thinkpad_acpi in the kernel log); Fn alone sends
+  `XF86WakeUp`. Airplane mode stays on `SUPER + CTRL + F`; plain F8 is left to
+  apps and games (2026-11-19).
 - The wl-clip-persist and wl-x11-clip-bridge user services feed XWayland apps
   and walker's clipboard history; keep them.
 - Agent usage (`~/.local/bin/agent-usage`): one `agent-usage-<agent>`
