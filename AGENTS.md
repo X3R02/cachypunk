@@ -31,6 +31,10 @@ Look-and-feel rules belong in `DESIGN-SYSTEM.md`, not here.
 - Theming: fixed palettes in `matugen/themes/<name>.json`, rendered by
   `theme-set`. Anything derived from the theme is a matugen template (or a
   step in `theme-set`), never hard-coded colours.
+- Fish prompt (`fish/functions/fish_prompt.fish`) sources
+  `~/.config/theme/fish.fish` (template `fish.fish`, role variables
+  `cachypunk_*`) on every render, so `theme-set` recolours open shells. A
+  `fish_prompt` defined in `config.fish` would shadow it.
 - Hyprland config is Lua (`home/.config/hypr/lua/`): `binds.lua` is a pure
   keymap, programs in `programs.lua`, per-machine values in `user.lua`.
 - The `cachypunk` agent skill (`home/.agents/skills/cachypunk/`, Omarchy's

@@ -91,3 +91,7 @@ output_path = "~/.config/hypr/hyprtoolkit.conf"
 [templates.fastfetch]
 input_path = "~/.config/matugen/templates/fastfetch.jsonc"
 output_path = "~/.config/fastfetch/config.jsonc"
+
+[templates.fish]
+input_path = "~/.config/matugen/templates/fish.fish"
+output_path = "~/.config/theme/fish.fish"
